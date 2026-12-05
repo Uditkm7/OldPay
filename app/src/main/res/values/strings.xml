@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">UpiGetway</string>
+    <string name="brand_full_name">UditTechz UpiGetway</string>
+    <string name="disclaimer_title">Disclaimer Notice</string>
+    <string name="disclaimer_body">UditTechz UpiGetway provides an API and QR code generation interface for your linked UPI merchant accounts. Unlawful, gambling, crypto, or betting activity is strictly prohibited. Please review terms before proceeding.</string>
+    <string name="gateway_ticker">HDFC Vyapar, PhonePe, Paytm, BharatPe &amp; Google Pay Single API Gateway • 0% Transaction Fee • Instant UPI QR &amp; Settlements</string>
+</resources>

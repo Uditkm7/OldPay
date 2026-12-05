@@ -1,0 +1,57 @@
+
+name: Auto Extract ZIP and Delete
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Extract ZIP and delete original
+        shell: bash
+        run: |
+          set -e
+
+          git show --pretty="" --name-only "$GITHUB_SHA" |
+          while IFS= read -r zip_file; do
+
+            [[ "$zip_file" == *.zip ]] || continue
+            [[ -f "$zip_file" ]] || continue
+
+            echo "Extracting: $zip_file"
+
+            destination="$(dirname "$zip_file")"
+
+            unzip -o "$zip_file" -d "$destination"
+
+            rm -- "$zip_file"
+
+          done
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+
+          git commit -m "Auto extract ZIP and remove archive"
+          git push
+

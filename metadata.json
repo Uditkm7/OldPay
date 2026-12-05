@@ -1,0 +1,8 @@
+{
+  "name": "UpiGetway",
+  "description": "UPI Payment Gateway, QR Code Generator, Merchant Connector, Wallet Payouts, and Developer API Manager",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

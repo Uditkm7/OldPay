@@ -1,0 +1,196 @@
+
+    
+body{
+display: block;
+background-color: aliceblue;
+}
+*{
+padding: 0;
+margin: 0;
+
+box-sizing: border-box;
+font-family: Canva Sans,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;;
+text-decoration: none;
+
+
+}
+div.maincontaner{
+padding: 20dp;
+background-color: white;
+box-shadow: 5px 5px rgba(red, green, blue, alpha);
+}
+div.maincontaner div.hadercontainer{
+
+display: flex;
+width: var(--s-full);
+align-items: center;
+
+border: 1px solid #ccc;
+
+    box-shadow: 1px 5px 10px cadetblue;
+background-color: darkturquoise;
+
+}
+div.maincontaner div.hadercontainer:hover{
+background-color: skyblue;
+border: 1px solid darkturquoise;
+border-radius: 3px;
+}
+div.maincontaner div.hadercontainer h2{
+margin-right: auto;
+font: 2em;
+margin-left: 20px;
+text-align: left;
+
+} 
+div.maincontaner div.hadercontainer div.poincont{
+margin-right: 20px;
+border: none;
+background-color: transparent;
+
+box-shadow: 10px;
+
+border-radius: 19px;
+}
+div.maincontaner div.hadercontainer div.poincont img{
+margin: 0;
+width: 50px;
+
+
+}
+div.maincontaner div.hadercontainer div.profilecontainer{
+margin: 10px;
+display: flex;
+}
+div.maincontaner div.hadercontainer div.profilecontainer a img{
+width: max-content;
+border-radius: 50%;
+margin: 5px;
+}
+div.maincontaner div.hadercontainer div.profilecontainer div.nameemailc{
+
+margin: auto;
+}
+div.maincontaner div.hadercontainer div.profilecontainer div.nameemailc h2{
+margin: 0;
+
+}
+div.bodyconder{
+    margin: 5dp;
+    
+}
+div.bodyconder div.allcardconter{
+    padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-gap: 2rem;
+ 
+  
+}
+div.bodyconder div.allcardconter div.singlecardconta{
+     width: 100%;
+    display: flex;
+margin-right: auto;
+margin-left: auto;
+margin-top: 10px;
+margin-bottom: 10px;
+    background-color: white;
+    height: 100%;
+    padding: 20px;
+        border-radius: 0.25rem;
+box-sizing: border-box;
+   
+  text-align: center;
+    position: relative;
+    border: 1px solid #ddd;
+    box-shadow: 0px 5px 10px cadetblue;
+  border-radius: 4px;
+
+}
+@media only screen and (max-width:975px){
+    div.bodyconder div.allcardconter{
+    padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-gap: 2rem;
+    }
+      
+      div.bodyconder div.allgamescontner{
+    padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-gap: 2rem;   
+      margin-top: 3%; 
+}
+ 
+  
+
+}
+div.bodyconder div.allcardconter div.singlecardconta img{
+    
+  padding: 5px;
+margin: auto;
+  width: 50px;
+    height: 50px;
+
+box-shadow: rgba(0,255,255, 0.5);
+
+}
+div.bodyconder div.allcardconter div.singlecardconta div.textcontener{
+    text-align: center;
+    padding: 10px;
+}
+div.bodyconder div.allcardconter div.singlecardconta div.textcontener h2{
+color: #04AA6D;
+}
+div.bodyconder div.allcardconter div.singlecardconta div.textcontener p{
+        margin: auto;
+        color: black;
+}
+div.bodyconder div.allgamescontner{
+    padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-gap: 2rem;   
+      margin-top: 3%; 
+}
+div.bodyconder div.allgamescontner div.singlegame{
+    margin: auto;
+    display: block;
+    background-color: white;
+    border: 1px solid #b8b7b7;
+    box-shadow: 0px 5px 10px cadetblue;
+    border-radius: 5px;
+
+}
+@media only screen and (max-width:975px){
+    div.bodyconder div.allcardconter{
+    padding: 10px;
+      display: grid;
+    
+      grid-template-columns: repeat(2, 1fr);
+      grid-gap: 2rem;
+    }
+      
+      div.bodyconder div.allgamescontner{
+    padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-gap: 2rem;  
+      margin-top: 3%; 
+}
+}
+div.bodyconder div.allgamescontner div.singlegame img {
+    width: 100%;
+    border-radius: 5px;    
+}
+div.bodyconder div.allgamescontner div.singlegame div.lablediv {
+    text-align: center;
+}
+div.bodyconder div.allgamescontner div.singlegame div.lablediv label{
+
+width: 100%;
+text-decoration-style: solid;
+color: black;
+margin: 5px;
+}
