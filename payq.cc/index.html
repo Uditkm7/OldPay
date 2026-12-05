@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAYQ - Dynamic UPI QR Code Generator, Webhook API &amp; 0% Fee Payment Automation Platform
+    </title>
+    <meta name="description"
+        content="Generate dynamic amount-locked UPI QR codes, UPI intent deep-links, and instant real-time webhooks with 12-digit UTR verification. 0% platform commission, direct customer-to-bank settlements for businesses and developers.">
+    <meta name="keywords"
+        content="dynamic upi qr code generator, dynamic qr code api, upi payment gateway software, 0 commission payment gateway, upi webhook api, instant utr webhook, order locked upi qr, upi payment automation script, direct bank settlement upi, gpay phonepe paytm dynamic qr, upi intent payment gateway php, dynamic upi qr api for website, upi payment link generator, automated upi payment verification, payq upi engine, dynamic qr code generator php, npci upi api integration, merchant upi payment engine, upi callback notification, custom upi qr payment gateway">
+    <meta name="author" content="PAYQ Dynamic QR Engine">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="theme-color" content="#2d60d3">
+    <link rel="canonical" href="https://payq.cc/">
+
+    <!-- Favicons -->
+    <link href="newassets/images/favicon.png" rel="icon" type="image/png">
+    <link href="newassets/images/favicon.png" rel="apple-touch-icon">
+
+    <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PAYQ - Dynamic UPI QR &amp; Instant Webhook Automation Platform">
+    <meta property="og:description"
+        content="Generate dynamic UPI QR codes and automated real-time webhooks for direct bank-to-bank settlements with 0% platform commission.">
+    <meta property="og:url" content="https://payq.cc/">
+    <meta property="og:site_name" content="PAYQ">
+    <meta property="og:image" content="https://payq.cc/assets/img/payq-og-banner.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PAYQ - Dynamic UPI QR &amp; Instant Webhook Engine">
+    <meta name="twitter:description"
+        content="Order-locked UPI QR codes, 0% platform commission, instant 12-digit UTR webhooks, and direct bank settlements.">
+    <meta name="twitter:image" content="https://payq.cc/assets/img/payq-og-banner.png">
+
+    <!-- Schema.org JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "PAYQ",
+      "operatingSystem": "All",
+      "applicationCategory": "BusinessApplication, FinancialApplication",
+      "url": "https://payq.cc/",
+      "description": "Dynamic UPI QR Code Generating Software & Real-time Webhook Engine for automated order payments and direct merchant bank settlements with 0% platform commission.",
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "INR",
+        "lowPrice": "1",
+        "highPrice": "4999",
+        "offerCount": "4"
+      },
+      "featureList": [
+        "Dynamic Amount-Locked UPI QR Generation",
+        "Real-Time HMAC-Signed Webhook Callbacks",
+        "Instant 12-Digit UTR Bank Verification",
+        "0% Platform Commission Direct Settlements",
+        "UPI Intent Routing (GPay, PhonePe, Paytm, BHIM)",
+        "REST API with cURL, PHP, Python, and Node.js SDK Support"
+      ]
+    }
+    </script>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts: Poppins & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons & FontAwesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bs-primary: #2d60d3;
+            --bs-primary-rgb: 45, 96, 211;
+            --bs-link-color: #2d60d3;
+            --bs-link-hover-color: #224fae;
+            --primary: #2d60d3;
+            --primary-dark: #224fae;
+            --primary-light: #edf2fc;
+            --primary-border: #cad9f7;
+            --dark-navy: #182030;
+            --slate-header: #1e293b;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border-color: rgba(28, 28, 28, 0.09);
+            --bg-light: #f6f5f0;
+            --card-bg: #fbfaf6;
+            --card-bg-elevated: #fefdfb;
+        }
+
+        /* Buttons & Blue Overrides */
+        .btn-primary {
+            --bs-btn-bg: #2d60d3;
+            --bs-btn-border-color: #2d60d3;
+            --bs-btn-hover-bg: #224fae;
+            --bs-btn-hover-border-color: #224fae;
+            --bs-btn-active-bg: #1d4396;
+            --bs-btn-active-border-color: #1d4396;
+            box-shadow: 0 4px 14px rgba(45, 96, 211, 0.20);
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 18px rgba(45, 96, 211, 0.28);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-primary {
+            --bs-btn-color: #2d60d3;
+            --bs-btn-border-color: rgba(45, 96, 211, 0.45);
+            --bs-btn-hover-bg: #2d60d3;
+            --bs-btn-hover-border-color: #2d60d3;
+            --bs-btn-active-bg: #224fae;
+            --bs-btn-active-border-color: #224fae;
+            transition: all 0.2s ease;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--text-dark);
+            background-color: #f6f5f0;
+            background-image: radial-gradient(rgba(28, 25, 23, 0.12) 1.25px, transparent 1.25px);
+            background-size: 24px 24px;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar-brand-logo {
+            width: 38px;
+            height: 38px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 20px;
+            box-shadow: 0 4px 12px rgba(45, 96, 211, 0.22);
+        }
+
+        .nav-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: #475569 !important;
+            padding: 8px 16px !important;
+            transition: color 0.15s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: transparent;
+            padding: 80px 0 60px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            color: var(--primary);
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--dark-navy);
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-section {
+                padding: 40px 0;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        /* QR scan line animation */
+        @keyframes scanline {
+            0% {
+                top: 0.5rem;
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 1;
+            }
+
+            85% {
+                opacity: 1;
+            }
+
+            100% {
+                top: 8.2rem;
+                opacity: 0;
+            }
+        }
+
+        .scanline {
+            animation: scanline 2.2s ease-in-out infinite;
+        }
+
+        /* Soft float for hero card */
+        @keyframes floaty {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .floaty {
+            animation: floaty 6s ease-in-out infinite;
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px 24px;
+            height: 100%;
+            box-shadow: 0 4px 18px rgba(28, 25, 23, 0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(28, 25, 23, 0.06);
+            border-color: rgba(28, 28, 28, 0.18);
+        }
+
+        .feature-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 18px;
+        }
+
+        /* Step Process Card */
+        .step-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            height: 100%;
+            box-shadow: 0 4px 18px rgba(28, 25, 23, 0.03);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .step-card:hover {
+            border-color: rgba(28, 28, 28, 0.18);
+            transform: translateY(-2px);
+        }
+
+        .step-num {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #eff6ff;
+            color: #0d6efd;
+            font-weight: 700;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            border: 1px solid #dbeafe;
+        }
+
+        /* Code Block */
+        .code-window {
+            background: #0f172a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+        }
+
+        .code-window-header {
+            background: #1e293b;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #334155;
+        }
+
+        .code-window pre {
+            margin: 0;
+            padding: 20px;
+            color: #e2e8f0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
+            line-height: 1.7;
+        }
+
+        /* Pricing Card */
+        .pricing-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 32px 24px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(28, 25, 23, 0.03);
+            transition: all 0.2s ease;
+        }
+
+        .pricing-card:hover {
+            box-shadow: 0 14px 32px rgba(28, 25, 23, 0.07);
+            border-color: rgba(28, 28, 28, 0.18);
+        }
+
+        .pricing-card.popular {
+            background: var(--card-bg-elevated);
+            border: 2px solid #0d6efd;
+            position: relative;
+            box-shadow: 0 12px 30px rgba(13, 110, 253, 0.12);
+        }
+
+        .pricing-card.popular::before {
+            content: "MOST POPULAR";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0d6efd;
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 14px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        /* FAQ Accordion */
+        .faq-accordion .accordion-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px !important;
+            margin-bottom: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(28, 25, 23, 0.02);
+        }
+
+        .faq-accordion .accordion-button {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-dark);
+            padding: 16px 20px;
+            background: var(--card-bg);
+        }
+
+        .faq-accordion .accordion-button:not(.collapsed) {
+            background: #f0eee7;
+            color: #0d6efd;
+            box-shadow: none;
+        }
+
+        .faq-accordion .accordion-body {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            padding: 16px 20px;
+            line-height: 1.7;
+        }
+
+        /* Disclaimer Notice Box */
+        .disclaimer-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-left: 5px solid #0d6efd;
+            border-radius: 14px;
+            padding: 22px 24px;
+            box-shadow: 0 4px 14px rgba(28, 25, 23, 0.03);
+        }
+
+        /* Testimonials */
+        .testimonial-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 26px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 18px rgba(28, 25, 23, 0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(28, 25, 23, 0.07);
+            border-color: rgba(28, 28, 28, 0.18);
+        }
+
+        .avatar-img {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            flex-shrink: 0;
+        }
+
+        .rating-stars {
+            color: #16a34a;
+            font-size: 13.5px;
+            letter-spacing: 2px;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 60px 0 30px;
+            border-top: 1px solid #1e293b;
+        }
+
+        .site-footer h6 {
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 16px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .site-footer a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 13.5px;
+            transition: color 0.15s ease;
+        }
+
+        .site-footer a:hover {
+            color: #ffffff;
+        }
+
+        /* Legal Scrollable Modals */
+        .modal-legal .modal-content {
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+            overflow: hidden;
+        }
+
+        .modal-legal .modal-header {
+            background: #f8fafc;
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.25rem 1.5rem;
+        }
+
+        .modal-legal .modal-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--dark-navy);
+        }
+
+        .modal-legal .modal-body {
+            max-height: 65vh;
+            overflow-y: auto;
+            font-size: 13.5px;
+            line-height: 1.75;
+            color: #475569;
+            padding: 1.5rem;
+        }
+
+        .modal-legal .modal-body h6 {
+            font-weight: 700;
+            color: #0f172a;
+            margin-top: 1.25rem;
+            margin-bottom: 0.4rem;
+            font-size: 14px;
+        }
+
+        .modal-legal .modal-body ul {
+            padding-left: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-legal .modal-body li {
+            margin-bottom: 0.35rem;
+        }
+
+        .modal-legal .legal-notice-callout {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-left: 4px solid #0d6efd;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 1.25rem;
+            font-size: 13px;
+            color: #1e3a8a;
+        }
+
+        .modal-legal .modal-footer {
+            background: #f8fafc;
+            border-top: 1px solid var(--border-color);
+            padding: 0.85rem 1.5rem;
+        }
+
+        ::selection {
+            background: #0d6efd;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================================
+         HEADER / NAVBAR
+         ============================================================ -->
+    <nav class="navbar navbar-expand-lg navbar-light border-bottom sticky-top py-3"
+        style="background-color: rgba(246, 245, 240, 0.92) !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
+        <div class="container">
+
+            <!-- Brand -->
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
+                <div class="navbar-brand-logo">
+                    <i class="bi bi-qr-code"></i>
+                </div>
+                <div class="d-flex flex-column">
+                    <span class="fs-5 fw-bold text-dark" style="letter-spacing: -0.5px;">PAYQ</span>
+                    <span class="text-muted"
+                        style="font-size: 9.5px; font-weight: 600; margin-top: -3px; letter-spacing: 0.5px;">DYNAMIC QR
+                        ENGINE</span>
+                </div>
+            </a>
+
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Links -->
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#developer-api">Developers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+                </ul>
+
+                <!-- Action Buttons -->
+                <div class="d-flex align-items-center gap-2">
+                    <a href="merchant/index" class="btn btn-outline-secondary btn-sm px-3 py-2 fw-semibold"
+                        style="font-size: 13.5px; border-radius: 8px;">
+                        Merchant Login
+                    </a>
+                    <a href="merchant/register" class="btn btn-primary btn-sm px-3 py-2 fw-bold"
+                        style="font-size: 13.5px; border-radius: 8px;">
+                        Get Started Free
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         HERO SECTION: Dynamic Intro & Animated Payment Checkout Simulation
+         ============================================================ -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+
+                <!-- Hero Left: Content -->
+                <div class="col-lg-7 text-center text-lg-start">
+
+                    <div class="hero-badge">
+                        <i class="bi bi-lightning-charge-fill"></i> Dynamic UPI QR &amp; Webhook Engine
+                    </div>
+
+                    <h1 class="hero-title">
+                        Order-locked UPI QR codes.<br class="d-none d-sm-inline">
+                        Money straight to your bank.
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        PAYQ generates a dynamic QR for every order, locks the exact amount, and fires an
+                        instant webhook to your server with the 12-digit UTR — the moment your customer pays. <strong>0%
+                            platform commission.</strong> No middleman holding your funds.
+                    </p>
+
+                    <div
+                        class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3 mb-4">
+                        <a href="merchant/register"
+                            class="btn btn-primary btn-lg px-4 py-3 fw-bold d-inline-flex align-items-center justify-content-center gap-2"
+                            style="border-radius: 10px; font-size: 15px;">
+                            Create Free Account <i class="bi bi-arrow-right"></i>
+                        </a>
+                        <a href="#developer-api"
+                            class="btn btn-outline-dark btn-lg px-4 py-3 fw-semibold d-inline-flex align-items-center justify-content-center gap-2"
+                            style="border-radius: 10px; font-size: 15px;">
+                            <i class="bi bi-code-slash"></i> View API Docs
+                        </a>
+                    </div>
+
+                    <!-- Key Pillars -->
+                    <div class="row g-3 pt-3 border-top text-center text-lg-start">
+                        <div class="col-4">
+                            <div class="fw-bold fs-4 text-dark">0%</div>
+                            <div class="text-muted" style="font-size: 12px;">Platform Commission</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="fw-bold fs-4 text-primary">Direct</div>
+                            <div class="text-muted" style="font-size: 12px;">Bank Settlements</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="fw-bold fs-4 text-success">&lt; 2s</div>
+                            <div class="text-muted" style="font-size: 12px;">Instant UTR Webhook</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Hero Right: Animated Interactive Payment Demo (Centered with In-Card Webhook Loop) -->
+                <div class="col-lg-5 d-flex justify-content-center align-items-center">
+                    <div class="floaty w-100 mx-auto"
+                        style="max-width: 420px; border-radius: 1.25rem; border: 1px solid rgba(28, 28, 28, 0.09); background: #fbfaf6; box-shadow: 0 20px 45px -15px rgba(28, 25, 23, 0.10); overflow: hidden;">
+
+                        <!-- Browser bar -->
+                        <div
+                            style="display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid rgba(28, 28, 28, 0.08); padding: 0.75rem 1rem; background: #fbfaf6;">
+                            <span
+                                style="height: 0.625rem; width: 0.625rem; border-radius: 9999px; background: #e5e7eb; display: inline-block;"></span>
+                            <span
+                                style="height: 0.625rem; width: 0.625rem; border-radius: 9999px; background: #e5e7eb; display: inline-block;"></span>
+                            <span
+                                style="height: 0.625rem; width: 0.625rem; border-radius: 9999px; background: #e5e7eb; display: inline-block;"></span>
+                            <span
+                                style="margin-left: 0.5rem; border-radius: 0.375rem; background: #f1ede4; padding: 0.25rem 0.75rem; font-size: 11px; color: #6b7280; font-family: ui-sans-serif, system-ui, sans-serif;">merchant-store.com/checkout</span>
+                        </div>
+
+                        <!-- Stage viewport -->
+                        <div style="position: relative; height: 420px; overflow: hidden; background: #fbfaf6;">
+
+                            <!-- ---------- STAGE 1: CART VIEW ---------- -->
+                            <div id="cartStage"
+                                style="position: absolute; inset: 0; display: flex; flex-direction: column; padding: 1.5rem;">
+                                <div style="display: flex; align-items: center; justify-content: space-between;">
+                                    <p
+                                        style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #9ca3af; margin-bottom: 0;">
+                                        Your cart (2 items)</p>
+                                    <span style="font-size: 11px; color: #16a34a; font-weight: 500;"><i
+                                            class="bi bi-shield-check me-1"></i>In Stock</span>
+                                </div>
+
+                                <div style="margin-top: 1.1rem; display: flex; flex-direction: column; gap: 0.85rem;">
+                                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=120&auto=format&fit=crop&q=80"
+                                                alt="Wireless Studio Headphones"
+                                                style="width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; object-fit: cover; border: 1px solid rgba(28, 28, 28, 0.08); background: #ffffff; flex-shrink: 0;">
+                                            <div>
+                                                <p
+                                                    style="font-size: 0.875rem; font-weight: 600; margin-bottom: 0; color: #111827;">
+                                                    Wireless Studio Headphones</p>
+                                                <p style="font-size: 0.75rem; color: #6b7280; margin-bottom: 0;">Space
+                                                    Black · Qty 1</p>
+                                            </div>
+                                        </div>
+                                        <p
+                                            style="font-size: 0.875rem; font-weight: 600; margin-bottom: 0; color: #111827;">
+                                            ₹1,199</p>
+                                    </div>
+
+                                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                            <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=120&auto=format&fit=crop&q=80"
+                                                alt="AirPods Pro Case"
+                                                style="width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; object-fit: cover; border: 1px solid rgba(28, 28, 28, 0.08); background: #ffffff; flex-shrink: 0;">
+                                            <div>
+                                                <p
+                                                    style="font-size: 0.875rem; font-weight: 600; margin-bottom: 0; color: #111827;">
+                                                    Silicone Protective Case</p>
+                                                <p style="font-size: 0.75rem; color: #6b7280; margin-bottom: 0;">
+                                                    Midnight Blue · Qty 1</p>
+                                            </div>
+                                        </div>
+                                        <p
+                                            style="font-size: 0.875rem; font-weight: 600; margin-bottom: 0; color: #111827;">
+                                            ₹300</p>
+                                    </div>
+                                </div>
+
+                                <div style="margin-top: auto;">
+                                    <div
+                                        style="display: flex; align-items: center; justify-content: space-between; border-top: 1px dashed rgba(28, 28, 28, 0.12); padding-top: 1rem;">
+                                        <span style="font-size: 0.875rem; color: #6b7280;">Total payable</span>
+                                        <span
+                                            style="font-size: 1.125rem; font-weight: 600; color: #111827;">₹1,499.00</span>
+                                    </div>
+
+                                    <button id="payNowBtn" type="button"
+                                        style="margin-top: 1rem; width: 100%; border-radius: 0.75rem; background: #111827; padding: 0.875rem; font-size: 0.875rem; font-weight: 500; color: #ffffff; border: none; transition: background 0.2s; cursor: pointer;">
+                                        Proceed to Pay
+                                    </button>
+                                    <p
+                                        style="margin-top: 0.625rem; text-align: center; font-size: 11px; color: #9ca3af; margin-bottom: 0;">
+                                        Secured by PAYQ Dynamic QR</p>
+                                </div>
+                            </div>
+
+                            <!-- ---------- GATEWAY SHEET ---------- -->
+                            <div id="sheet"
+                                style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #fbfaf6; padding: 1.5rem; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); transform: translateY(100%);">
+
+                                <div style="display: flex; align-items: center; justify-content: space-between;">
+                                    <span
+                                        style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #9ca3af;">PAYQ                                        Dynamic QR</span>
+                                    <span
+                                        style="border-radius: 9999px; border: 1px solid rgba(28, 28, 28, 0.1); padding: 0.125rem 0.625rem; font-size: 11px; color: #6b7280;">ORD_8F2K91</span>
+                                </div>
+
+                                <!-- QR view (Stage 2) -->
+                                <div id="viewQr"
+                                    style="display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center;">
+                                    <div
+                                        style="position: relative; border-radius: 0.75rem; border: 1px solid rgba(28, 28, 28, 0.1); padding: 0.6rem; background: #ffffff;">
+                                        <canvas id="qrCanvas"
+                                            style="display: block; width: 8.5rem; height: 8.5rem;"></canvas>
+                                        <div class="scanline"
+                                            style="pointer-events: none; position: absolute; left: 0.6rem; right: 0.6rem; height: 2px; border-radius: 9999px; background: rgba(17, 24, 39, 0.5);">
+                                        </div>
+                                    </div>
+
+                                    <p
+                                        style="margin-top: 0.85rem; margin-bottom: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.025em; color: #111827;">
+                                        ₹1,499.00</p>
+                                    <p
+                                        style="margin-top: 0.2rem; margin-bottom: 0; font-size: 0.75rem; color: #6b7280;">
+                                        Scan with any UPI app to pay</p>
+
+                                    <!-- Supported UPI Apps (GPay, PhonePe, Paytm, BHIM/UPI) -->
+                                    <div
+                                        style="margin-top: 0.55rem; display: flex; align-items: center; justify-content: center; gap: 0.45rem;">
+                                        <div style="display: flex; align-items: center; justify-content: center; width: 2.25rem; height: 1.4rem; border-radius: 0.375rem; border: 1px solid #e5e7eb; background: #ffffff; padding: 2px 4px;"
+                                            title="Google Pay">
+                                            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg"
+                                                alt="GPay"
+                                                style="height: 12px; width: auto; max-width: 100%; object-fit: contain;">
+                                        </div>
+                                        <div style="display: flex; align-items: center; justify-content: center; width: 2.25rem; height: 1.4rem; border-radius: 0.375rem; border: 1px solid #e5e7eb; background: #ffffff; padding: 2px 4px;"
+                                            title="PhonePe">
+                                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/71/PhonePe_Logo.svg"
+                                                alt="PhonePe"
+                                                style="height: 13px; width: auto; max-width: 100%; object-fit: contain;">
+                                        </div>
+                                        <div style="display: flex; align-items: center; justify-content: center; width: 2.25rem; height: 1.4rem; border-radius: 0.375rem; border: 1px solid #e5e7eb; background: #ffffff; padding: 2px 4px;"
+                                            title="Paytm">
+                                            <img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Paytm_Logo_%28standalone%29.svg"
+                                                alt="Paytm"
+                                                style="height: 9px; width: auto; max-width: 100%; object-fit: contain;">
+                                        </div>
+                                        <div style="display: flex; align-items: center; justify-content: center; width: 2.25rem; height: 1.4rem; border-radius: 0.375rem; border: 1px solid #e5e7eb; background: #ffffff; padding: 2px 4px;"
+                                            title="BHIM / UPI">
+                                            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg"
+                                                alt="UPI"
+                                                style="height: 10px; width: auto; max-width: 100%; object-fit: contain;">
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        style="margin-top: 0.65rem; display: flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid #e5e7eb; padding: 0.3rem 0.75rem; font-size: 11px; color: #6b7280;">
+                                        <span
+                                            style="height: 0.375rem; width: 0.375rem; border-radius: 9999px; background: #111827; display: inline-block;"></span>
+                                        Waiting for payment… expires in <span
+                                            style="font-weight: 500; color: #374151;">04:58</span>
+                                    </div>
+                                </div>
+
+                                <!-- Success view (Stage 3) -->
+                                <div id="viewOk"
+                                    style="display: none; flex: 1; flex-direction: column; align-items: center; justify-content: center;">
+                                    <div
+                                        style="display: grid; height: 3.5rem; width: 3.5rem; place-items: center; border-radius: 9999px; border: 2px solid #111827; color: #111827;">
+                                        <svg style="height: 1.5rem; width: 1.5rem;" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M20 6 9 17l-5-5" />
+                                        </svg>
+                                    </div>
+
+                                    <p
+                                        style="margin-top: 1rem; margin-bottom: 0; font-size: 1.125rem; font-weight: 600; color: #111827;">
+                                        Payment received</p>
+                                    <p
+                                        style="margin-top: 0.25rem; margin-bottom: 0; font-size: 0.75rem; color: #6b7280;">
+                                        UTR <span
+                                            style="font-weight: 500; letter-spacing: 0.05em; color: #111827;">412398765432</span>
+                                    </p>
+
+                                    <div
+                                        style="margin-top: 1.25rem; width: 100%; border-radius: 0.75rem; border: 1px solid #e5e7eb; background: #f9fafb; padding: 1rem; font-size: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                                        <div style="display: flex; justify-content: space-between;"><span
+                                                style="color: #6b7280;">Order</span><span
+                                                style="font-weight: 500; color: #111827;">ORD_8F2K91</span></div>
+                                        <div style="display: flex; justify-content: space-between;"><span
+                                                style="color: #6b7280;">Amount</span><span
+                                                style="font-weight: 500; color: #111827;">₹1,499.00</span></div>
+                                        <div style="display: flex; justify-content: space-between;"><span
+                                                style="color: #6b7280;">Credited to</span><span
+                                                style="font-weight: 500; color: #111827;">Merchant bank a/c</span></div>
+                                        <div style="display: flex; justify-content: space-between;"><span
+                                                style="color: #6b7280;">Platform fee</span><span
+                                                style="font-weight: 500; color: #111827;">₹0.00</span></div>
+                                    </div>
+                                </div>
+
+                                <!-- Webhook view (Stage 4 inside card) -->
+                                <div id="viewWebhook"
+                                    style="display: none; flex: 1; flex-direction: column; justify-content: center; padding-top: 0.5rem;">
+                                    <div
+                                        style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <span
+                                                style="height: 0.5rem; width: 0.5rem; border-radius: 9999px; background: #111827; display: inline-block;"></span>
+                                            <span style="font-size: 0.75rem; font-weight: 600; color: #111827;">Webhook
+                                                Dispatched to Server</span>
+                                        </div>
+                                        <span
+                                            style="border-radius: 0.375rem; background: #111827; padding: 0.125rem 0.5rem; font-size: 10px; font-weight: 500; color: #ffffff;">200
+                                            OK</span>
+                                    </div>
+
+                                    <pre
+                                        style="margin-top: 0; margin-bottom: 0; overflow-x: auto; border-radius: 0.5rem; background: #f9fafb; border: 1px solid #e5e7eb; padding: 0.85rem; font-size: 11px; line-height: 1.55; color: #374151; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;"><code>{
+  "event": "payment.success",
+  "order_id": "ORD_8F2K91",
+  "utr": "412398765432",
+  "amount": 1499.00,
+  "currency": "INR",
+  "settled_to": "merchant_bank_account"
+}</code></pre>
+
+                                    <div
+                                        style="margin-top: 0.75rem; display: flex; align-items: center; justify-content: space-between;">
+                                        <p style="margin-bottom: 0; font-size: 11px; color: #9ca3af;">Delivered in 1.2s
+                                            · HMAC signed</p>
+                                        <span style="font-size: 11px; font-weight: 500; color: #16a34a;"><i
+                                                class="bi bi-check2-circle me-1"></i> Verified</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         COMPLIANCE & LEGAL NOTICE BOX
+         ============================================================ -->
+    <section class="py-4 border-bottom">
+        <div class="container">
+            <div class="disclaimer-box">
+                <div class="d-flex align-items-start gap-3">
+                    <div class="fs-4 text-primary flex-shrink-0">
+                        <i class="bi bi-info-circle-fill"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold text-dark mb-1" style="font-size: 14px;">Service Scope &amp; Legal Policy
+                            Notice</h6>
+                        <p class="mb-0 text-muted" style="font-size: 13px; line-height: 1.6;">
+                            <strong>Note:</strong> <strong>PAYQ Gateway provides Dynamic QR Generating
+                                service.</strong> PAYQ Payment Gateway does not offer payment gateway
+                            service, nor does it provide UPI ID and UPI Merchant account. We are not involved in any
+                            kind of transaction. Please read our <a href="#modalPrivacyPolicy" data-bs-toggle="modal"
+                                data-bs-target="#modalPrivacyPolicy"
+                                class="text-primary fw-semibold text-decoration-underline">policy</a> and <a
+                                href="#modalTermsConditions" data-bs-toggle="modal"
+                                data-bs-target="#modalTermsConditions"
+                                class="text-primary fw-semibold text-decoration-underline">T&amp;C</a> before using our
+                            services.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         HOW IT WORKS: 3 Clean Steps
+         ============================================================ -->
+    <section id="how-it-works" class="py-5">
+        <div class="container py-4">
+
+            <div class="text-center max-w-xl mx-auto mb-5">
+                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-bold"
+                    style="font-size: 12px;">
+                    Simple Integration
+                </span>
+                <h2 class="fw-bold text-dark mt-2 mb-2">How PAYQ Works</h2>
+                <p class="text-muted" style="font-size: 14.5px;">Direct customer-to-bank settlements in 3 seamless
+                    steps.</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-num">01</div>
+                        <h5 class="fw-bold text-dark mb-2" style="font-size: 16px;">Create Dynamic Order</h5>
+                        <p class="text-muted mb-0" style="font-size: 13px;">
+                            Pass order amount and custom reference to the REST API or generate a direct payment link
+                            from your merchant portal.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-num">02</div>
+                        <h5 class="fw-bold text-dark mb-2" style="font-size: 16px;">Customer Scans &amp; Pays</h5>
+                        <p class="text-muted mb-0" style="font-size: 13px;">
+                            Customer opens any UPI app (GPay, PhonePe, Paytm, BHIM) and pays. Funds transfer directly
+                            into your linked bank account.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-num">03</div>
+                        <h5 class="fw-bold text-dark mb-2" style="font-size: 16px;">Instant Webhook Delivered</h5>
+                        <p class="text-muted mb-0" style="font-size: 13px;">
+                            The moment payment succeeds, our webhook engine sends a real-time signed POST callback with
+                            the 12-digit UTR to your backend.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================================
+         CORE PLATFORM FEATURES
+         ============================================================ -->
+    <section id="features" class="py-5 border-top border-bottom">
+        <div class="container py-4">
+
+            <div class="text-center max-w-xl mx-auto mb-5">
+                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-bold"
+                    style="font-size: 12px;">
+                    Enterprise Features
+                </span>
+                <h2 class="fw-bold text-dark mt-2 mb-2">Designed for High Performance</h2>
+                <p class="text-muted" style="font-size: 14.5px;">Reliable infrastructure built for modern developers and
+                    merchants.</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon-box bg-primary bg-opacity-10 text-primary">
+                            <i class="bi bi-qr-code-scan"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-2" style="font-size: 16px;">Dynamic Amount Locking</h5>
+                        <p class="text-muted mb-0" style="font-size: 13px;">
+                            QR codes automatically lock the exact order amount so customers never underpay or overpay by
+                            mistake.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon-box bg-success bg-opacity-10 text-success">
+                            <i class="bi bi-send-check"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-2" style="font-size: 16px;">Real-Time Webhook Engine</h5>
+                        <p class="text-muted mb-0" style="font-size: 13px;">
+                            Sub-second webhook transmissions with HMAC signature verification and automatic exponential
+                            retry capabilities.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon-box bg-info bg-opacity-10 text-info">
+                            <i class="bi bi-bank"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-2" style="font-size: 16px;">0% Platform Commissions</h5>
+                        <p class="text-muted mb-0" style="font-size: 13px;">
+                            Payments are routed directly to your linked bank account peer-to-peer without escrow holds
+                            or percentage deductions.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon-box bg-warning bg-opacity-10 text-warning">
+                            <i class="bi bi-phone"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-2" style="font-size: 16px;">UPI Intent Routing</h5>
+                        <p class="text-muted mb-0" style="font-size: 13px;">
+                            Mobile customers can click one button to open installed UPI payment apps directly on their
+                            mobile device.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon-box" style="background-color: #f3e8ff; color: #7c3aed;">
+                            <i class="bi bi-palette"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-2" style="font-size: 16px;">Customizable Checkout Themes</h5>
+                        <p class="text-muted mb-0" style="font-size: 13px;">
+                            Choose between multiple clean checkout layouts (Modern Slate, Glass Blue, Classic Blue) to
+                            match your brand.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon-box bg-danger bg-opacity-10 text-danger">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-2" style="font-size: 16px;">Automatic UTR Reconciliation</h5>
+                        <p class="text-muted mb-0" style="font-size: 13px;">
+                            Validate 12-digit bank reference numbers automatically in a searchable ledger to guarantee
+                            legitimate transactions.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================================
+         DEVELOPER API INTEGRATION (Clean Code Window)
+         ============================================================ -->
+    <section id="developer-api" class="py-5">
+        <div class="container py-4">
+
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-5">
+                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-bold"
+                        style="font-size: 12px;">
+                        Developer Ready
+                    </span>
+                    <h2 class="fw-bold text-dark mt-2 mb-3">One POST Request. That's the Integration.</h2>
+                    <p class="text-muted mb-4" style="font-size: 14.5px; line-height: 1.7;">
+                        Create an order, receive a dynamic QR payload, and listen for the automated webhook. Our REST
+                        API returns standard JSON and supports HMAC-SHA256 signatures.
+                    </p>
+
+                    <div class="d-flex flex-column gap-2 mb-4">
+                        <div class="d-flex align-items-center gap-2 text-dark fw-medium" style="font-size: 13.5px;">
+                            <i class="bi bi-check-circle-fill text-success"></i> Idempotent order creation
+                        </div>
+                        <div class="d-flex align-items-center gap-2 text-dark fw-medium" style="font-size: 13.5px;">
+                            <i class="bi bi-check-circle-fill text-success"></i> Signed webhooks with 12-digit UTR
+                        </div>
+                        <div class="d-flex align-items-center gap-2 text-dark fw-medium" style="font-size: 13.5px;">
+                            <i class="bi bi-check-circle-fill text-success"></i> Compatible with PHP, Node.js, Python
+                            &amp; Go
+                        </div>
+                    </div>
+
+                    <a href="merchant/documentation" class="btn btn-primary px-4 py-2.5 fw-bold"
+                        style="border-radius: 8px; font-size: 14px;">
+                        View API Documentation <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="code-window">
+                        <div class="code-window-header">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-secondary" style="font-size: 10px;">cURL / REST API</span>
+                                <span class="text-muted font-monospace"
+                                    style="font-size: 11.5px;">create-order.sh</span>
+                            </div>
+                            <button type="button" onclick="copyApiSnippet()" id="api-copy-btn"
+                                class="btn btn-sm btn-outline-light py-1 px-2.5" style="font-size: 11.5px;">
+                                <i class="bi bi-clipboard"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code id="api-code-text">curl -X POST https://api.payq.cc/v1/orders \
+  -H "Authorization: Bearer sk_live_9f2kxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "order_id": "ORD_8F2K91",
+    "amount": 1499.00,
+    "currency": "INR",
+    "note": "Cart checkout #8F2K91",
+    "webhook_url": "https://merchant.com/payq/webhook",
+    "expires_in": 300
+  }'</code></pre>
+                    </div>
+
+                    <!-- Response snippet -->
+                    <div class="mt-3 bg-white rounded-3 border p-3 font-monospace" style="font-size: 11.5px;">
+                        <div class="text-uppercase fw-bold text-muted mb-1"
+                            style="font-size: 10px; letter-spacing: 0.5px;">201 Created Response</div>
+                        <div class="text-secondary">{ "status": "created", "order_id": "ORD_8F2K91", "amount": 1499.00,
+                            "qr_string": "upi://pay?...", "expires_at": "..." }</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================================
+         PRICING PLANS
+         ============================================================ -->
+    <section id="pricing" class="py-5 border-top border-bottom">
+        <div class="container py-4">
+
+            <div class="text-center max-w-xl mx-auto mb-5">
+                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-bold"
+                    style="font-size: 12px;">
+                    Transparent Pricing
+                </span>
+                <h2 class="fw-bold text-dark mt-2 mb-2">Flat Subscription. 0% Commission.</h2>
+                <p class="text-muted" style="font-size: 14.5px;">Pay only for the software. Keep 100% of your customer
+                    revenue.</p>
+            </div>
+
+            <div class="row g-4 align-items-stretch justify-content-center">
+
+                                                            <div class="col-xl-3 col-lg-6 col-md-6">
+                            <div class="pricing-card ">
+                                <div>
+                                    <h5 class="fw-bold text-dark mb-1">Weekly Plan</h5>
+                                    <p class="text-muted mb-4" style="font-size: 13px;">
+                                        Quick trial for testing integration                                    </p>
+                                    <div class="d-flex align-items-baseline gap-1 mb-4">
+                                        <span
+                                            class="fs-2 fw-bold text-dark">₹199</span>
+                                        <span class="text-muted" style="font-size: 13px;">/ week</span>
+                                    </div>
+                                    <hr>
+                                    <ul class="list-unstyled d-flex flex-column gap-3 mb-4" style="font-size: 13px;">
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-success"></i>
+                                            Unlimited Dynamic QR Codes</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-success"></i>
+                                            0% Platform Commission</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-success"></i>
+                                            Real-time Webhook Callbacks</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-success"></i>
+                                            Direct Bank Account Settlements</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-success"></i>
+                                            Instant UTR Verification Engine</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-success"></i>
+                                            Priority Merchant Support</li>
+                                    </ul>
+                                </div>
+                                <a href="merchant/register"
+                                    class="btn btn-outline-primary w-100 py-2 fw-bold mt-3"
+                                    style="border-radius: 8px;">
+                                    Get Started                                </a>
+                            </div>
+                        </div>
+                                            <div class="col-xl-3 col-lg-6 col-md-6">
+                            <div class="pricing-card popular">
+                                <div>
+                                    <h5 class="fw-bold text-dark mb-1">Monthly Plan</h5>
+                                    <p class="text-muted mb-4" style="font-size: 13px;">
+                                        Ideal for growing active businesses                                    </p>
+                                    <div class="d-flex align-items-baseline gap-1 mb-4">
+                                        <span
+                                            class="fs-2 fw-bold text-primary">₹299</span>
+                                        <span class="text-muted" style="font-size: 13px;">/ month</span>
+                                    </div>
+                                    <hr>
+                                    <ul class="list-unstyled d-flex flex-column gap-3 mb-4" style="font-size: 13px;">
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-primary"></i>
+                                            Unlimited Dynamic QR Codes</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-primary"></i>
+                                            0% Platform Commission</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-primary"></i>
+                                            Real-time Webhook Callbacks</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-primary"></i>
+                                            Direct Bank Account Settlements</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-primary"></i>
+                                            Instant UTR Verification Engine</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-primary"></i>
+                                            Priority Merchant Support</li>
+                                    </ul>
+                                </div>
+                                <a href="merchant/register"
+                                    class="btn btn-primary w-100 py-2 fw-bold mt-3"
+                                    style="border-radius: 8px;">
+                                    Start Free Trial                                </a>
+                            </div>
+                        </div>
+                                            <div class="col-xl-3 col-lg-6 col-md-6">
+                            <div class="pricing-card ">
+                                <div>
+                                    <h5 class="fw-bold text-dark mb-1">Semi-Annual Plan</h5>
+                                    <p class="text-muted mb-4" style="font-size: 13px;">
+                                        Popular choice with half-yearly savings                                    </p>
+                                    <div class="d-flex align-items-baseline gap-1 mb-4">
+                                        <span
+                                            class="fs-2 fw-bold text-dark">₹999</span>
+                                        <span class="text-muted" style="font-size: 13px;">/ 6 months</span>
+                                    </div>
+                                    <hr>
+                                    <ul class="list-unstyled d-flex flex-column gap-3 mb-4" style="font-size: 13px;">
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-success"></i>
+                                            Unlimited Dynamic QR Codes</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-success"></i>
+                                            0% Platform Commission</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-success"></i>
+                                            Real-time Webhook Callbacks</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-success"></i>
+                                            Direct Bank Account Settlements</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-success"></i>
+                                            Instant UTR Verification Engine</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-success"></i>
+                                            Priority Merchant Support</li>
+                                    </ul>
+                                </div>
+                                <a href="merchant/register"
+                                    class="btn btn-outline-primary w-100 py-2 fw-bold mt-3"
+                                    style="border-radius: 8px;">
+                                    Get Started                                </a>
+                            </div>
+                        </div>
+                                            <div class="col-xl-3 col-lg-6 col-md-6">
+                            <div class="pricing-card ">
+                                <div>
+                                    <h5 class="fw-bold text-dark mb-1">Annual Plan</h5>
+                                    <p class="text-muted mb-4" style="font-size: 13px;">
+                                        Maximum value for high volume                                    </p>
+                                    <div class="d-flex align-items-baseline gap-1 mb-4">
+                                        <span
+                                            class="fs-2 fw-bold text-dark">₹1,999</span>
+                                        <span class="text-muted" style="font-size: 13px;">/ year</span>
+                                    </div>
+                                    <hr>
+                                    <ul class="list-unstyled d-flex flex-column gap-3 mb-4" style="font-size: 13px;">
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-success"></i>
+                                            Unlimited Dynamic QR Codes</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-success"></i>
+                                            0% Platform Commission</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-success"></i>
+                                            Real-time Webhook Callbacks</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-success"></i>
+                                            Direct Bank Account Settlements</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-success"></i>
+                                            Instant UTR Verification Engine</li>
+                                        <li class="d-flex align-items-center gap-2"><i
+                                                class="bi bi-check-circle-fill text-success"></i>
+                                            Priority Merchant Support</li>
+                                    </ul>
+                                </div>
+                                <a href="merchant/register"
+                                    class="btn btn-outline-primary w-100 py-2 fw-bold mt-3"
+                                    style="border-radius: 8px;">
+                                    Get Started                                </a>
+                            </div>
+                        </div>
+                    
+                
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================================
+         TESTIMONIALS / CUSTOMER REVIEWS
+         ============================================================ -->
+    <section id="reviews" class="py-5">
+        <div class="container py-4">
+
+            <div class="text-center max-w-xl mx-auto mb-5">
+                <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill fw-bold"
+                    style="font-size: 12px;">
+                    <i class="bi bi-star-fill me-1"></i> Verified Merchant Reviews
+                </span>
+                <h2 class="fw-bold text-dark mt-2 mb-2">Trusted by 2,500+ Indian Businesses</h2>
+                <p class="text-muted" style="font-size: 14.5px;">See how merchants and developers eliminate payment
+                    gateway commission with PAYQ.</p>
+
+                <!-- Trust rating pill -->
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill mt-2"
+                    style="background: var(--card-bg); border: 1px solid var(--border-color); font-size: 13px;">
+                    <span class="fw-bold text-dark">4.9 / 5</span>
+                    <span class="rating-stars">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </span>
+                    <span class="text-muted" style="font-size: 12px;">· Fast & Secure Solutions</span>
+                </div>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Review 1: E-commerce -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="rating-stars">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <span class="badge bg-success bg-opacity-10 text-success fw-medium"
+                                    style="font-size: 11px;">
+                                    <i class="bi bi-check-circle-fill me-1"></i>Saved ₹45k/mo
+                                </span>
+                            </div>
+
+                            <p class="text-dark mb-4" style="font-size: 13.5px; line-height: 1.7;">
+                                "Before PAYQ, checkout was one of the places where we used to lose
+                                customers. A lot of
+                                people would leave the payment page and never come back. After moving our website
+                                payments to
+                                PAYQ, customers complete their UPI payments much faster. We’ve definitely
+                                seen a noticeable improvement in completed orders."
+                            </p>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 pt-3 border-top"
+                            style="border-color: var(--border-color) !important;">
+                            <img src="https://randomuser.me/api/portraits/women/22.jpg?w=120&auto=format&fit=crop&q=80"
+                                alt="Pooja Sharma" class="avatar-img">
+                            <div>
+                                <h6 class="fw-bold text-dark mb-0" style="font-size: 14px;">Priya Mehta</h6>
+                                <p class="text-muted mb-0" style="font-size: 12px;">Runs an online cosmetic brand</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2: SaaS / Dev -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="rating-stars">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <span class="badge bg-primary bg-opacity-10 text-primary fw-medium"
+                                    style="font-size: 11px;">
+                                    <i class="bi bi-code-slash me-1"></i>2-Hour API Setup
+                                </span>
+                            </div>
+                            <p class="text-dark mb-4" style="font-size: 13.5px; line-height: 1.7;">
+                                "The integration was surprisingly straightforward. The API is clean, the documentation
+                                actually makes sense, and the webhook setup took very little time. I had the payment
+                                flow running on my test environment the same day. Haven’t had any major issues with it
+                                so far."
+                            </p>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 pt-3 border-top"
+                            style="border-color: var(--border-color) !important;">
+                            <img src="https://randomuser.me/api/portraits/men/58.jpg?w=120&auto=format&fit=crop&q=80"
+                                alt="Rahul Verma" class="avatar-img">
+                            <div>
+                                <h6 class="fw-bold text-dark mb-0" style="font-size: 14px;">Arjun Malhotra</h6>
+                                <p class="text-muted mb-0" style="font-size: 12px;">Builds web and mobile applications
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3: Courses / Digital -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="rating-stars">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <span class="badge bg-info bg-opacity-10 text-info fw-medium" style="font-size: 11px;">
+                                    <i class="bi bi-lightning-charge-fill me-1"></i>Instant Unlock
+                                </span>
+                            </div>
+                            <p class="text-dark mb-4" style="font-size: 13.5px; line-height: 1.7;">
+                                "Most of my customers buy the yoga courses directly from the website, so the payment
+                                experience needs to be quick.
+                                PAYQ keeps it simple — customers scan, pay and they’re
+                                done. The payments are smooth, and not having to give away a percentage of every
+                                transaction has been a huge advantage for the business."
+                            </p>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 pt-3 border-top"
+                            style="border-color: var(--border-color) !important;">
+                            <img src="https://randomuser.me/api/portraits/women/13.jpg?w=120&auto=format&fit=crop&q=80"
+                                alt="Ananya Roy" class="avatar-img">
+                            <div>
+                                <h6 class="fw-bold text-dark mb-0" style="font-size: 14px;">Neha Kapoor</h6>
+                                <p class="text-muted mb-0" style="font-size: 12px;">Runs an online yoga course business
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FAQ ACCORDION
+         ============================================================ -->
+    <section id="faq" class="py-5">
+        <div class="container py-4" style="max-width: 800px;">
+
+            <div class="text-center mb-5">
+                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-bold"
+                    style="font-size: 12px;">
+                    Have Questions?
+                </span>
+                <h2 class="fw-bold text-dark mt-2 mb-2">Frequently Asked Questions</h2>
+                <p class="text-muted" style="font-size: 14px;">Everything you need to know about our dynamic QR service.
+                </p>
+            </div>
+
+            <div class="accordion faq-accordion" id="faqMainAccordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faq1Head">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq1Collapse">
+                            Where does the customer's money actually go?
+                        </button>
+                    </h2>
+                    <div id="faq1Collapse" class="accordion-collapse collapse show" data-bs-parent="#faqMainAccordion">
+                        <div class="accordion-body">
+                            Straight into your own bank account. The dynamic QR routes the payment to the UPI ID you
+                            have configured with your bank — PAYQ does not hold, pool, or route funds at
+                            any
+                            point. We generate the QR and notify your server when the payment lands. We are not a party
+                            to the transaction.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faq2Head">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq2Collapse">
+                            How fast are webhooks, and what happens if my server is down?
+                        </button>
+                    </h2>
+                    <div id="faq2Collapse" class="accordion-collapse collapse" data-bs-parent="#faqMainAccordion">
+                        <div class="accordion-body">
+                            Most webhooks are delivered within two seconds of the payment being confirmed, carrying the
+                            12-digit UTR. If your endpoint doesn't return a 2xx, we retry with exponential backoff for
+                            up to 24 hours. You can also replay any missed event manually from the dashboard.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faq3Head">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq3Collapse">
+                            How long does setup take?
+                        </button>
+                    </h2>
+                    <div id="faq3Collapse" class="accordion-collapse collapse" data-bs-parent="#faqMainAccordion">
+                        <div class="accordion-body">
+                            Around ten minutes for a no-code setup: create an account, add your bank settlement details,
+                            and generate your first QR from the dashboard. If you're integrating the API, most
+                            engineering teams ship a working checkout in under a day.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faq4Head">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq4Collapse">
+                            What if a customer pays a different amount?
+                        </button>
+                    </h2>
+                    <div id="faq4Collapse" class="accordion-collapse collapse" data-bs-parent="#faqMainAccordion">
+                        <div class="accordion-body">
+                            Because every QR is amount-locked to a specific order, most UPI apps won't let the payer
+                            edit the value. If a mismatch still occurs, the webhook flags it with the actual amount and
+                            UTR so your team can resolve it from the reconciliation ledger.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faq5Head">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq5Collapse">
+                            Do I need my own UPI ID to use PAYQ?
+                        </button>
+                    </h2>
+                    <div id="faq5Collapse" class="accordion-collapse collapse" data-bs-parent="#faqMainAccordion">
+                        <div class="accordion-body">
+                            Yes. PAYQ does not provide UPI IDs or UPI merchant accounts. You use the UPI
+                            ID
+                            linked to your own bank account, and PAYQ simply generates the dynamic QR that
+                            points to it.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faq6Head">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq6Collapse">
+                            How do I verify that a webhook really came from PAYQ?
+                        </button>
+                    </h2>
+                    <div id="faq6Collapse" class="accordion-collapse collapse" data-bs-parent="#faqMainAccordion">
+                        <div class="accordion-body">
+                            Every payload is signed with HMAC-SHA256 using your account's webhook secret, sent in the
+                            request signature header. Verify the signature on your side before trusting the payload —
+                            sample verification snippets are available in the API docs.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================================
+         CALL TO ACTION BANNER
+         ============================================================ -->
+    <section class="py-5" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
+        <div class="container py-4 text-center text-white">
+            <h2 class="fw-bold mb-3">Start Accepting UPI Payments Without Giving Away a Single Percent</h2>
+            <p class="text-white-50 max-w-xl mx-auto mb-4" style="font-size: 15px;">
+                Set up your first dynamic QR in minutes. 0% commission, no fund holding, no lock-in.
+            </p>
+            <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                <a href="merchant/register" class="btn btn-primary btn-lg px-4 py-2.5 fw-bold"
+                    style="border-radius: 8px; font-size: 14.5px;">
+                    Create Free Account
+                </a>
+                <a href="https://wa.me/+917656099335" target="_blank"
+                    class="btn btn-outline-light btn-lg px-4 py-2.5 fw-semibold d-inline-flex align-items-center justify-content-center gap-2"
+                    style="border-radius: 8px; font-size: 14.5px;">
+                    <i class="bi bi-whatsapp text-success"></i> WhatsApp Support
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FOOTER
+         ============================================================ -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4 mb-5">
+
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <div class="navbar-brand-logo" style="width: 32px; height: 32px; font-size: 16px;">
+                            <i class="bi bi-qr-code"></i>
+                        </div>
+                        <span class="fs-5 fw-bold text-white">PAYQ</span>
+                    </div>
+                    <p class="text-secondary" style="font-size: 13.5px; max-width: 380px;">
+                        Dynamic UPI QR generation software and webhook automation platform for businesses and
+                        developers.
+                    </p>
+                    <a href="https://wa.me/+917656099335" target="_blank"
+                        class="btn btn-sm btn-outline-secondary text-white d-inline-flex align-items-center gap-2 px-3 py-1.5 mb-3"
+                        style="border-radius: 8px;">
+                        <i class="bi bi-whatsapp text-success"></i> WhatsApp Support
+                    </a>
+                    <div style="font-size: 12px;" class="text-secondary">
+                        &copy; 2026 PAYQ. All Rights Reserved.
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-2">
+                    <h6>Platform</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#features">Core Features</a></li>
+                        <li><a href="#developer-api">Developer API</a></li>
+                        <li><a href="#pricing">Pricing Plans</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-lg-2">
+                    <h6>Developers</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                        <li><a href="merchant/documentation">API Reference</a></li>
+                        <li><a href="merchant/documentation#webhook">Webhook Events</a></li>
+                        <li><a href="merchant/documentation">SDK Guides</a></li>
+                        <li><a href="mailto:support@payq.cc">Developer Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <h6>Client Portal &amp; Legal</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                        <li><a href="merchant/index">Merchant Login</a></li>
+                        <li><a href="merchant/register">Create Account</a></li>
+                        <li><a href="merchant/forgotpassword">Password Recovery</a></li>
+                        <li><a href="#modalPrivacyPolicy" data-bs-toggle="modal"
+                                data-bs-target="#modalPrivacyPolicy">Privacy Policy</a></li>
+                        <li><a href="#modalTermsConditions" data-bs-toggle="modal"
+                                data-bs-target="#modalTermsConditions">Terms &amp; Conditions</a></li>
+                        <li><a href="#modalRefundPolicy" data-bs-toggle="modal"
+                                data-bs-target="#modalRefundPolicy">Refund Policy</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Mandatory Disclaimer in Footer -->
+            <div class="border-top border-secondary border-opacity-25 pt-4 text-center text-secondary"
+                style="font-size: 12px; line-height: 1.7;">
+                <strong>Important Legal Notice:</strong> PAYQ Gateway provides Dynamic QR Generating
+                service. PAYQ Payment Gateway does not offer payment gateway service, nor does it provide
+                UPI ID and UPI Merchant account. We are not involved in any kind of transaction. Please read our <a
+                    href="#modalPrivacyPolicy" data-bs-toggle="modal" data-bs-target="#modalPrivacyPolicy"
+                    class="text-white text-decoration-underline">policy</a> and <a href="#modalTermsConditions"
+                    data-bs-toggle="modal" data-bs-target="#modalTermsConditions"
+                    class="text-white text-decoration-underline">T&amp;C</a> before using our services.
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- ============================================================
+         MODAL 1: PRIVACY POLICY (SCROLLVIEW POPUP)
+         ============================================================ -->
+    <div class="modal fade modal-legal" id="modalPrivacyPolicy" tabindex="-1" aria-labelledby="modalPrivacyPolicyTitle"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="bg-primary bg-opacity-10 text-primary p-2 rounded-3 d-inline-flex align-items-center justify-content-center"
+                            style="width: 38px; height: 38px;">
+                            <i class="bi bi-shield-check fs-5"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title mb-0" id="modalPrivacyPolicyTitle">Privacy &amp; Data Protection
+                                Policy</h5>
+                            <span class="text-muted" style="font-size: 11.5px;">PAYQ Software
+                                Platform</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="legal-notice-callout">
+                        <strong>Mandatory Business Scope Notice:</strong> PAYQ Gateway is exclusively a
+                        Dynamic QR Generating and Webhook Automation software service. PAYQ does not offer
+                        payment gateway or aggregator services, nor do we provide UPI IDs or UPI merchant accounts. We
+                        are not a party to any financial transaction. Funds move directly between customer and merchant
+                        bank accounts over the UPI network.
+                    </div>
+
+                    <h6>1. Introduction</h6>
+                    <p>
+                        This Privacy Policy describes how PAYQ ("we," "our," or "us") collects, utilizes,
+                        stores, and protects technical and account information when you access or use our Dynamic QR
+                        code generation software, merchant portal, and webhook dispatch APIs.
+                    </p>
+
+                    <h6>2. Information We Collect</h6>
+                    <p>To provide software functionality and security, we collect only necessary technical and merchant
+                        metadata:</p>
+                    <ul>
+                        <li><strong>Merchant Profile:</strong> Business name, contact email address, phone number, and
+                            account login credentials.</li>
+                        <li><strong>Settlement Configuration:</strong> The merchant's own bank-provided UPI VPA ID (used
+                            purely to encode the destination into the dynamic QR string).</li>
+                        <li><strong>Order &amp; Transaction Meta:</strong> Order ID, transaction amount, timestamp,
+                            customer mobile number (if passed by merchant), and 12-digit bank UTR reference numbers
+                            received for automated verification.</li>
+                        <li><strong>Technical Logs:</strong> Server IP address, API request timestamps, user-agent
+                            details, and webhook delivery status codes.</li>
+                    </ul>
+
+                    <h6>3. Information We NEVER Collect or Store</h6>
+                    <p>
+                        Because PAYQ is not a payment gateway or payment processor:
+                    </p>
+                    <ul>
+                        <li>We <strong>never</strong> collect, prompt for, or store your or your customers' <strong>UPI
+                                PIN, MPIN, or NetBanking passwords</strong>.</li>
+                        <li>We <strong>never</strong> store Debit or Credit Card numbers, CVVs, or card expiry dates.
+                        </li>
+                        <li>We have <strong>no access</strong> to your bank balances, login credentials, or private
+                            banking access tokens.</li>
+                    </ul>
+
+                    <h6>4. How We Use Collected Information</h6>
+                    <ul>
+                        <li>To generate real-time, amount-locked UPI dynamic QR codes and intent URLs based on your API
+                            requests.</li>
+                        <li>To dispatch HMAC-SHA256 signed real-time webhook notifications to your configured callback
+                            endpoints upon payment receipt.</li>
+                        <li>To provide your merchant portal with reconciliation logs, UTR records, and analytics.</li>
+                        <li>To monitor platform health, prevent abusive/malicious traffic, and safeguard API
+                            infrastructure.</li>
+                    </ul>
+
+                    <h6>5. Data Security &amp; Encryption</h6>
+                    <p>
+                        We apply industry-standard security protocols to protect all transmitted data:
+                    </p>
+                    <ul>
+                        <li><strong>TLS 1.3 / SSL Encryption:</strong> All traffic between your server, the customer
+                            checkout, and our APIs is encrypted in transit.</li>
+                        <li><strong>Cryptographic Signing:</strong> Webhook payloads are signed with SHA-256 HMAC keys
+                            known only to you.</li>
+                        <li><strong>Access Controls:</strong> Strict role-based firewall and access controls on all
+                            server infrastructure.</li>
+                    </ul>
+
+                    <h6>6. Third-Party Services</h6>
+                    <p>
+                        Payment transactions occur directly between the customer's UPI app (Google Pay, PhonePe, Paytm,
+                        BHIM, etc.) and the merchant's destination bank via NPCI. We do not sell, rent, or monetize your
+                        customer data with third-party advertisers.
+                    </p>
+
+                    <h6>7. Data Retention &amp; Rights</h6>
+                    <p>
+                        Merchants may review, export, or request deletion of their account profile and API logs at any
+                        time by contacting support. Transaction metadata is retained only as long as necessary for audit
+                        and reconciliation purposes.
+                    </p>
+
+                    <h6>8. Contact &amp; Grievance Officer</h6>
+                    <p class="mb-0">
+                        If you have questions regarding this Privacy Policy or your data, please contact our support
+                        team at <a href="mailto:support@payq.cc"
+                            class="text-primary fw-medium">support@payq.cc</a> or via <a href="https://wa.me/+917656099335"
+                            target="_blank" class="text-primary fw-medium">WhatsApp Support</a>.
+                    </p>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm px-3 fw-medium"
+                        data-bs-dismiss="modal">Close</button>
+                    <a href="merchant/register" class="btn btn-primary btn-sm px-3 fw-bold">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL 2: TERMS AND CONDITIONS (SCROLLVIEW POPUP)
+         ============================================================ -->
+    <div class="modal fade modal-legal" id="modalTermsConditions" tabindex="-1"
+        aria-labelledby="modalTermsConditionsTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="bg-primary bg-opacity-10 text-primary p-2 rounded-3 d-inline-flex align-items-center justify-content-center"
+                            style="width: 38px; height: 38px;">
+                            <i class="bi bi-file-earmark-text fs-5"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title mb-0" id="modalTermsConditionsTitle">Terms &amp; Conditions</h5>
+                            <span class="text-muted" style="font-size: 11.5px;">Merchant Agreement &amp; Service
+                                Terms</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="legal-notice-callout">
+                        <strong>Mandatory Policy Notice:</strong> PAYQ Gateway provides Dynamic QR
+                        Generating software services. PAYQ Payment Gateway does not offer payment gateway
+                        services, nor does it provide UPI IDs or UPI Merchant accounts. We are not involved in any kind
+                        of monetary transaction. Please read these terms carefully before using our software.
+                    </div>
+
+                    <h6>1. Acceptance of Terms</h6>
+                    <p>
+                        By registering for an account, accessing the merchant dashboard, or integrating the
+                        PAYQ API, you agree to be legally bound by these Terms and Conditions. If you do
+                        not
+                        agree with any part of these terms, you must not use our services.
+                    </p>
+
+                    <h6>2. Description of Software Service</h6>
+                    <p>
+                        PAYQ operates as a Software-as-a-Service (SaaS) platform that enables registered
+                        merchants to:
+                    </p>
+                    <ul>
+                        <li>Generate dynamic, amount-locked UPI QR codes and UPI intent links for customer orders.</li>
+                        <li>Receive real-time automated server-to-server webhook callback events containing bank UTR
+                            numbers upon payment detection.</li>
+                        <li>View transaction analytics and reconciliation reports in the merchant dashboard.</li>
+                    </ul>
+
+                    <h6>3. Clarification of Non-Financial Role</h6>
+                    <p>
+                        You explicitly acknowledge and agree that:
+                    </p>
+                    <ul>
+                        <li><strong>No Fund Handling:</strong> PAYQ does not hold, collect, escrow, or
+                            pool
+                            funds from your customers at any time. All customer payments transfer directly from the
+                            payer's UPI account into the merchant's designated bank account.</li>
+                        <li><strong>0% Platform Commission:</strong> We charge flat software subscription fees for
+                            platform usage and do not charge percentage-based transaction commissions.</li>
+                        <li><strong>No UPI ID Provision:</strong> You must supply your own valid, bank-authorized UPI
+                            VPA ID to generate QR codes. PAYQ does not provide banking accounts or UPI
+                            merchant accounts.</li>
+                    </ul>
+
+                    <h6>4. Merchant Responsibilities &amp; Acceptable Use</h6>
+                    <p>
+                        As a merchant using PAYQ, you agree to:
+                    </p>
+                    <ul>
+                        <li>Ensure all business activities and products sold comply fully with applicable laws and NPCI
+                            guidelines.</li>
+                        <li>Maintain the confidentiality of your API keys, webhook signing secrets, and dashboard login
+                            passwords.</li>
+                        <li><strong>Prohibited Use:</strong> Strictly refrain from using the platform for illegal goods,
+                            unlicensed betting/gambling, money laundering, multi-level marketing (MLM) schemes, adult
+                            content, or unauthorized financial services.</li>
+                    </ul>
+
+                    <h6>5. Software Subscriptions &amp; Billing</h6>
+                    <p>
+                        Access to the API and dynamic QR engine is billed on a periodic subscription basis (weekly,
+                        monthly, semi-annually, or annually) as outlined in our Pricing section. Subscriptions activate
+                        instantly upon confirmed payment.
+                    </p>
+
+                    <h6>6. Service Availability &amp; Uptime</h6>
+                    <p>
+                        While we strive for 99.9% platform availability, PAYQ is provided on an "as is"
+                        and
+                        "as available" basis. We are not liable for transaction failures caused by NPCI banking network
+                        delays, customer bank server downtime, or third-party UPI app anomalies.
+                    </p>
+
+                    <h6>7. Limitation of Liability</h6>
+                    <p>
+                        To the maximum extent permitted by law, PAYQ and its operators shall not be liable
+                        for any direct, indirect, incidental, or consequential losses, including lost profits,
+                        chargebacks, or bank disputes between you and your customers. Our total aggregate liability is
+                        limited to the subscription fee paid by you in the 30 days preceding the claim.
+                    </p>
+
+                    <h6>8. Termination</h6>
+                    <p>
+                        We reserve the right to suspend or terminate merchant accounts without prior notice in the event
+                        of fraudulent activity, breach of these terms, or violation of applicable laws.
+                    </p>
+
+                    <h6>9. Governing Law</h6>
+                    <p>
+                        These Terms shall be governed by and construed in accordance with the laws of India. Any
+                        disputes arising hereunder shall be subject to the exclusive jurisdiction of the competent
+                        courts in India.
+                    </p>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm px-3 fw-medium"
+                        data-bs-dismiss="modal">Close</button>
+                    <a href="merchant/register" class="btn btn-primary btn-sm px-3 fw-bold">Accept &amp; Register</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL 3: REFUND & CANCELLATION POLICY (SCROLLVIEW POPUP)
+         ============================================================ -->
+    <div class="modal fade modal-legal" id="modalRefundPolicy" tabindex="-1" aria-labelledby="modalRefundPolicyTitle"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="bg-primary bg-opacity-10 text-primary p-2 rounded-3 d-inline-flex align-items-center justify-content-center"
+                            style="width: 38px; height: 38px;">
+                            <i class="bi bi-arrow-counterclockwise fs-5"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title mb-0" id="modalRefundPolicyTitle">Subscription &amp; Refund Policy
+                            </h5>
+                            <span class="text-muted" style="font-size: 11.5px;">Billing Terms &amp; Conditions</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                    <h6>1. Software Subscription Fees</h6>
+                    <p>
+                        All payments made to PAYQ are for software subscription licenses, API quota, and
+                        server infrastructure access. Because software access and API credentials are provisioned
+                        instantly upon payment, subscription fees are generally non-refundable once activated.
+                    </p>
+
+                    <h6>2. Customer-to-Merchant Transactions</h6>
+                    <div class="legal-notice-callout">
+                        <strong>Important:</strong> Because PAYQ does NOT process, hold, or touch customer
+                        transaction funds (payments move directly into the merchant's bank account),
+                        <strong>PAYQ cannot issue refunds for purchases made by your end
+                            customers.</strong>
+                        Any customer refund requests must be handled directly by the merchant via their own bank or UPI
+                        account.
+                    </div>
+
+                    <h6>3. Subscription Cancellations</h6>
+                    <p>
+                        Merchants may choose not to renew their subscription at any time through the merchant dashboard.
+                        Upon subscription expiry, dynamic QR generation and webhook services will pause until renewal.
+                    </p>
+
+                    <h6>4. Technical Billing Errors</h6>
+                    <p class="mb-0">
+                        If you experience a duplicate charge or technical billing error, please contact our support team
+                        at <a href="mailto:support@payq.cc"
+                            class="text-primary fw-medium">support@payq.cc</a>
+                        with your transaction reference. Verified duplicate charges will be refunded to the original
+                        payment source within 5–7 business days.
+                    </p>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm px-3 fw-medium"
+                        data-bs-dismiss="modal">Close</button>
+                    <a href="https://wa.me/+917656099335" target="_blank"
+                        class="btn btn-outline-primary btn-sm px-3 fw-bold">Contact Support</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ============================= SCRIPTS ============================= -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* ---------- QR code canvas generator ---------- */
+            function drawQR(canvas) {
+                var N = 25;            // modules per side
+                var PX = 10;           // pixels per module
+                var size = N * PX;
+                canvas.width = size;
+                canvas.height = size;
+
+                var ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, size, size);
+
+                // Deterministic pseudo-random fill
+                var seed = 987654321;
+                function rnd() {
+                    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+                    return seed / 0x7fffffff;
+                }
+
+                function inFinder(x, y) {
+                    return (x < 8 && y < 8) || (x >= N - 8 && y < 8) || (x < 8 && y >= N - 8);
+                }
+
+                ctx.fillStyle = '#111827';
+                for (var y = 0; y < N; y++) {
+                    for (var x = 0; x < N; x++) {
+                        if (inFinder(x, y)) continue;
+                        if (rnd() > 0.52) ctx.fillRect(x * PX, y * PX, PX, PX);
+                    }
+                }
+
+                function finder(x0, y0) {
+                    ctx.fillStyle = '#111827';
+                    ctx.fillRect(x0 * PX, y0 * PX, 7 * PX, 7 * PX);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect((x0 + 1) * PX, (y0 + 1) * PX, 5 * PX, 5 * PX);
+                    ctx.fillStyle = '#111827';
+                    ctx.fillRect((x0 + 2) * PX, (y0 + 2) * PX, 3 * PX, 3 * PX);
+                }
+                finder(0, 0);
+                finder(N - 7, 0);
+                finder(0, N - 7);
+            }
+
+            var qrCanvas = document.getElementById('qrCanvas');
+            if (qrCanvas) drawQR(qrCanvas);
+
+            /* ---------- Hero checkout stage animation loop ---------- */
+            var sheet = document.getElementById('sheet');
+            var viewQr = document.getElementById('viewQr');
+            var viewOk = document.getElementById('viewOk');
+            var viewWebhook = document.getElementById('viewWebhook');
+            var payNowBtn = document.getElementById('payNowBtn');
+
+            var STAGES = ['cart', 'gateway', 'paid', 'webhook'];
+            var DURATIONS = { cart: 2600, gateway: 3600, paid: 2600, webhook: 3200 };
+            var stageIndex = 0;
+            var stageTimer = null;
+
+            function render(stage) {
+                if (!sheet || !viewQr || !viewOk || !viewWebhook) return;
+
+                var sheetOpen = stage !== 'cart';
+                sheet.style.transform = sheetOpen ? 'translateY(0)' : 'translateY(100%)';
+
+                viewQr.style.display = stage === 'gateway' ? 'flex' : 'none';
+                viewOk.style.display = stage === 'paid' ? 'flex' : 'none';
+                viewWebhook.style.display = stage === 'webhook' ? 'flex' : 'none';
+            }
+
+            function schedule() {
+                clearTimeout(stageTimer);
+                stageTimer = setTimeout(function () {
+                    stageIndex = (stageIndex + 1) % STAGES.length;
+                    render(STAGES[stageIndex]);
+                    schedule();
+                }, DURATIONS[STAGES[stageIndex]]);
+            }
+
+            function goTo(stage) {
+                stageIndex = STAGES.indexOf(stage);
+                render(stage);
+                schedule();
+            }
+
+            // Allow manual interactive trigger via "Proceed to Pay" button
+            if (payNowBtn) {
+                payNowBtn.addEventListener('click', function () {
+                    goTo('gateway');
+                });
+            }
+
+            // Initialize loop
+            render('cart');
+            schedule();
+
+            // Pause timer on tab hidden to save CPU/battery
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) {
+                    clearTimeout(stageTimer);
+                } else {
+                    schedule();
+                }
+            });
+
+        })();
+
+        /* ---------- Copy API snippet ---------- */
+        function copyApiSnippet() {
+            var code = document.getElementById('api-code-text').innerText;
+            navigator.clipboard.writeText(code).then(function () {
+                var btn = document.getElementById('api-copy-btn');
+                btn.innerHTML = '<i class="bi bi-check2 text-success"></i> Copied!';
+                setTimeout(function () {
+                    btn.innerHTML = '<i class="bi bi-clipboard"></i> Copy';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+
+</html>
